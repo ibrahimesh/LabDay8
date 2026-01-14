@@ -1,0 +1,93 @@
+
+--CREATE TABLE Branch (
+--    Id INT PRIMARY KEY,
+--    Name VARCHAR(100) NOT NULL,
+--    Location VARCHAR(200) NOT NULL
+--);
+
+
+--CREATE TABLE CarCategory (
+--    Id INT PRIMARY KEY,
+--    Name VARCHAR(100) NOT NULL
+--);
+
+
+--CREATE TABLE Car (
+--    Id INT PRIMARY KEY,
+--    PlateNumber VARCHAR(20) NOT NULL UNIQUE,
+--    CategoryId INT NOT NULL,
+--    BranchId INT NOT NULL,
+--    FOREIGN KEY (CategoryId) REFERENCES CarCategory(Id),
+--    FOREIGN KEY (BranchId) REFERENCES Branch(Id)
+--);
+
+
+--INSERT INTO Branch (Id, Name, Location) VALUES
+--(1, 'Downtown Branch', '100 City Center, Baku, Azerbaijan'),
+--(2, 'Airport Branch', 'Heydar Aliyev International Airport, Baku'),
+--(3, 'Seaside Branch', '50 Seaside Boulevard, Baku'),
+--(4, 'Ganjlik Branch', '25 Ganjlik Mall, Baku'),
+--(5, 'Sumgayit Branch', '15 Main Street, Sumgayit');
+
+
+--INSERT INTO CarCategory (Id, Name) VALUES
+--(1, 'Economy'),
+--(2, 'Compact'),
+--(3, 'Sedan'),
+--(4, 'SUV'),
+--(5, 'Luxury'),
+--(6, 'Van');
+
+
+--INSERT INTO Car (Id, PlateNumber, CategoryId, BranchId) VALUES
+--(1, '10-AA-001', 1, 1),
+--(2, '10-AA-002', 1, 1),
+--(3, '10-BB-003', 2, 1),
+--(4, '10-CC-004', 3, 2),
+--(5, '10-DD-005', 4, 2),
+--(6, '10-EE-006', 4, 2),
+--(7, '10-FF-007', 5, 3),
+--(8, '10-GG-008', 3, 3),
+--(9, '10-HH-009', 2, 3),
+--(10, '10-II-010', 1, 4),
+--(11, '10-JJ-011', 6, 4),
+--(12, '10-KK-012', 4, 4),
+--(13, '10-LL-013', 5, 5),
+--(14, '10-MM-014', 3, 5),
+--(15, '10-NN-015', 2, 1);
+
+
+
+--#TASK 1
+--SELECT 
+--    c.Id AS CarId,
+--    c.PlateNumber,
+--    b.Name AS BranchName,
+--    b.Location AS BranchLocation,
+--    cc.Name AS CategoryName
+--FROM Car c
+--INNER JOIN Branch b ON c.BranchId = b.Id
+--INNER JOIN CarCategory cc ON c.CategoryId = cc.Id
+--ORDER BY b.Name, cc.Name;
+
+
+--#TASK 2 
+--SELECT 
+--    cc.Id AS CategoryId,
+--    cc.Name AS CategoryName,
+--    COUNT(c.Id) AS CarCount
+--FROM CarCategory cc
+--LEFT JOIN Car c ON cc.Id = c.CategoryId
+--GROUP BY cc.Id, cc.Name
+--ORDER BY CarCount DESC;
+
+
+
+--#TASK 3 
+--SELECT 
+--    b.Id AS BranchId,
+--    b.Name AS BranchName,
+--    b.Location AS BranchLocation
+--FROM Branch b
+--LEFT JOIN Car c ON b.Id = c.BranchId
+--WHERE c.Id IS NULL;

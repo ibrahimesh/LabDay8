@@ -1,0 +1,87 @@
+
+--CREATE TABLE Hospital (
+--    Id INT PRIMARY KEY,
+--    Name VARCHAR(100) NOT NULL,
+--    Address VARCHAR(200) NOT NULL
+--);
+
+
+--CREATE TABLE Speciality (
+--    Id INT PRIMARY KEY,
+--    Name VARCHAR(100) NOT NULL
+--);
+
+
+--CREATE TABLE Doctor (
+--    Id INT PRIMARY KEY,
+--    Name VARCHAR(100) NOT NULL,
+--    SpecialityId INT NOT NULL,
+--    HospitalId INT NOT NULL,
+--    FOREIGN KEY (SpecialityId) REFERENCES Speciality(Id),
+--    FOREIGN KEY (HospitalId) REFERENCES Hospital(Id)
+--);
+
+
+--INSERT INTO Hospital (Id, Name, Address) VALUES
+--(1, 'City General Hospital', '123 Main Street, New York, NY 10001'),
+--(2, 'St. Mary Medical Center', '456 Oak Avenue, Los Angeles, CA 90001'),
+--(3, 'Riverside Community Hospital', '789 River Road, Chicago, IL 60601'),
+--(4, 'Memorial Health Center', '321 Park Lane, Houston, TX 77001');
+
+
+--INSERT INTO Speciality (Id, Name) VALUES
+--(1, 'Cardiology'),
+--(2, 'Neurology'),
+--(3, 'Pediatrics'),
+--(4, 'Orthopedics'),
+--(5, 'Dermatology'),
+--(6, 'Oncology');
+
+
+--INSERT INTO Doctor (Id, Name, SpecialityId, HospitalId) VALUES
+--(1, 'Dr. Sarah Johnson', 1, 1),
+--(2, 'Dr. Michael Chen', 2, 1),
+--(3, 'Dr. Emily Rodriguez', 3, 2),
+--(4, 'Dr. James Williams', 4, 2),
+--(5, 'Dr. Patricia Brown', 1, 3),
+--(6, 'Dr. Robert Davis', 5, 3),
+--(7, 'Dr. Jennifer Martinez', 6, 4),
+--(8, 'Dr. David Anderson', 2, 4),
+--(9, 'Dr. Lisa Thompson', 3, 1),
+--(10, 'Dr. Christopher Lee', 4, 2);
+
+
+
+
+--#TASK 1
+--SELECT 
+--    d.Id AS DoctorId,
+--    d.Name AS DoctorName,
+--    h.Name AS HospitalName,
+--    s.Name AS SpecialityName
+--FROM Doctor d
+-- JOIN Hospital h ON d.HospitalId = h.Id
+--JOIN  Speciality s ON d.SpecialityId = s.Id
+--ORDER BY d.Name
+
+--#TASK 2
+--SELECT 
+--    d.Id AS DoctorId,
+--    d.Name AS DoctorName,
+--    h.Name AS HospitalName
+--FROM Doctor d
+--   JOIN Speciality s ON d.SpecialityId = s.Id
+--   JOIN Hospital h ON d.HospitalId = h.Id
+--WHERE s.Id IS NULL;
+
+
+--#TASK 3
+--SELECT 
+--    h.Id AS HospitalId,
+--    h.Name AS HospitalName,
+--    h.Address AS HospitalAddress,
+--    COUNT(d.Id) AS DoctorCount
+--FROM Hospital h
+--LEFT JOIN Doctor d ON h.Id = d.HospitalId
+--GROUP BY h.Id, h.Name, h.Address
+--ORDER BY DoctorCount DESC;

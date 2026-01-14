@@ -1,0 +1,81 @@
+--#TASK 1 
+--create database Lab8
+--create table Student (
+--Id int primary key identity (1,1),
+--FullName nvarchar(50),
+--Birhday DATETIME 
+--);
+
+
+--#Task 2 
+--INSERT INTO Student (FullName, BirhDay, Email) VALUES
+--( 'Ali Mammadov',     '2002-03-15', 'ali.mammadov@mail.com'),
+--( 'Aysel Aliyeva',    '2001-07-22', 'aysel.aliyeva@mail.com'),
+--( 'Orxan Huseynov',   '2003-01-10', 'orxan.huseynov@mail.com'),
+--( 'Nigar Abdullayeva','2002-11-05', 'nigar.abd@mail.com'),
+--( 'Kamran Karimov',   '2000-06-30', 'kamran.k@mail.com'),
+--( 'Lala Quliyeva',    '2001-09-18', 'lala.quliyeva@mail.com'),
+--( 'Rashad Ismayilov', '2002-12-02', 'rashad.i@mail.com'),
+--( 'Gunel Safarova',   '2003-04-27', 'gunel.s@mail.com'),
+--( 'Elvin Abbasov',    '2001-02-14', 'elvin.a@mail.com'),
+--('Zehra Rahimova',   '2002-08-09', 'zehra.r@mail.com');
+
+--#Task 3 
+--Select * From Student;
+--SELECT * 
+--FROM Student
+--WHERE FullName LIKE '%b%';
+
+--SELECT * 
+--FROM Student
+--WHERE BirhDay < '2005-01-01';
+
+--SELECT *
+--FROM Student
+--Where BirhDay < DateAdd (year, 20 , CURRENT_DATE);
+
+
+--#Task 4
+--ALTER TABLE Student
+--ADD Email VARCHAR(100);
+
+
+--#Task 5
+--UPDATE Student
+--SET Email = 'new.email@mail.com'
+--WHERE Id = 23;
+
+
+--DELETE FROM Student
+--WHERE Id = 27;
+
+
+--#TASK 6 
+--CREATE TABLE Course (
+--    Id INT IDENTITY(1,1) PRIMARY KEY,
+--    Name VARCHAR(100) NOT NULL
+--);
+--INSERT INTO Course (Name) VALUES
+--('Mathematics'),
+--('Computer Science'),
+--('Physics');
+
+
+--#TASK 7 
+--ALTER TABLE Student
+--ADD CourseId INT;
+--ALTER TABLE Student
+--ADD CONSTRAINT FK_Student_Course
+--FOREIGN KEY (CourseId)
+--REFERENCES Course(Id);
+
+
+--#TASK 8
+--SELECT s.FullName, c.Name
+--FROM Student s
+--FULL JOIN Course c ON s.CourseId = c.Id;
+
+
+
+
+

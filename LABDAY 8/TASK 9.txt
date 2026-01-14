@@ -1,0 +1,76 @@
+--CREATE TABLE Shop (
+--   Id INT IDENTITY(1,1) PRIMARY KEY,
+--    Name VARCHAR(100) NOT NULL,
+--    Location VARCHAR(100) NOT NULL
+--);
+
+
+--CREATE TABLE Category (
+--    Id INT IDENTITY (1,1) PRIMARY KEY,
+--    Name VARCHAR(100) NOT NULL
+--);
+
+
+--CREATE TABLE Product (
+--    Id INT IDENTITY (1,1) PRIMARY KEY,
+--    Name VARCHAR(100) NOT NULL,
+--    Count INT NOT NULL,
+--    ShopId INT,
+--    CategoryId INT,
+--    CONSTRAINT FK_Product_Shop FOREIGN KEY (ShopId)
+--        REFERENCES Shop(Id),
+--    CONSTRAINT FK_Product_Category FOREIGN KEY (CategoryId)
+--        REFERENCES Category(Id)
+--);
+
+
+--INSERT INTO Shop ( Name, Location) VALUES
+--( 'Tech Store', 'Baku'),
+--( 'Book World', 'Ganja'),
+--( 'Fashion Hub', 'Baku'),
+--( 'Gadget Center', 'Sumqayit'),
+--( 'Toy Land', 'Baku');
+
+
+--INSERT INTO Category ( Name) VALUES
+--( 'Electronics'),
+--( 'Books'),
+--( 'Clothing'),
+--( 'Toys');
+
+
+--INSERT INTO Product ( Name, Count, ShopId, CategoryId) VALUES
+--('Laptop', 15, 1, 1),
+--('Smartphone', 25, 1, 1),
+--('Novel - Mystery', 8, 2, 2),
+--('Science Book', 12, 2, 2),
+--('T-shirt', 20, 3, 3),
+--('Jeans', 18, 3, 3),
+--('Toy Car', 30, 5, 4),
+--('Puzzle', 5, 5, 4),
+--('Headphones', 10, 1, 1),
+--('Dress', 7, 3, 3);
+
+
+--#TASK 1 
+--Select * From Shop;
+
+
+--#TASK 2 
+--SELECT * 
+--FROM Shop
+--WHERE Location = 'Baku';
+
+
+--#TASK 3 
+--SELECT * 
+--FROM Product
+--WHERE Count > 10;
+
+
+--#TASK 4 
+--SELECT * 
+--FROM Product
+--WHERE Count > 10;
+
+
